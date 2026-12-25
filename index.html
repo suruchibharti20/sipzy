@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>Sipzy — Campus food, your way</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customer-layout.css">
+  <script src="data.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="customer.js" defer></script>
+</head>
+<body class="customer-body">
+  <div class="customer-shell">
+    <aside class="sidebar">
+      <a class="wordmark" href="#" data-screen="outlets" aria-label="Sipzy home"><span class="sipzy-mark">S</span><span>Sipzy</span></a>
+      <nav class="side-nav" aria-label="Customer navigation">
+        <button class="side-link active" data-screen="home"><span>⌂</span>Home</button>
+        <button class="side-link" data-screen="outlets"><span>▦</span>All outlets</button>
+        <button class="side-link" data-nav-menu><span>♧</span>Menu</button>
+        <button class="side-link" data-screen="orders"><span>▤</span>My Orders</button>
+        <button class="side-link" data-screen="rewards"><span>♙</span>Rewards</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="cartSide" class="side-link"><span>🛒</span>Cart <b id="cartBadgeDesk">0</b></button>
+        <a href="seller.html" class="side-link"><span>↗</span>Seller portal</a>
+        <small>Counter pickup · Bennett University</small>
+      </div>
+    </aside>
+    <div class="app-content">
+      <header class="site-header workspace-header">
+        <div><p class="eyebrow">SIPZY · BENNETT UNIVERSITY</p><h1 id="pageTitle">Home</h1></div>
+        <div class="header-actions">
+          <button class="map-button" data-map="common">⌖ Campus map</button>
+          <div class="theme-control" aria-label="Color theme">
+            <button data-theme-choice="light">☼ <span>Light</span></button>
+            <button data-theme-choice="dark">☾ <span>Dark</span></button>
+            <button data-theme-choice="auto">↻ <span>Auto</span></button>
+          </div>
+        </div>
+      </header>
+
+  <main class="customer-main">
+    <section id="homeScreen" class="screen">
+      <div class="section-head">
+        <div><p class="eyebrow">ORDER FROM CAMPUS OUTLETS</p><h2>What are you craving?</h2></div>
+        <label class="search"><span>⌕</span><input id="searchFoods" type="search" placeholder="Search dishes..." aria-label="Search dishes"></label>
+      </div>
+      <div id="foodFilters" class="category-filters"></div>
+      <div id="foodGrid" class="outlet-grid food-grid"></div>
+    </section>
+
+    <section id="outletsScreen" class="screen">
+      <div class="section-head">
+        <div><p class="eyebrow">BENNETT UNIVERSITY</p><h2>Explore outlets</h2></div>
+        <label class="search"><span>⌕</span><input id="searchOutlets" type="search" placeholder="Search food or outlet" aria-label="Search food or outlet"></label>
+      </div>
+      <div id="categoryFilters" class="category-filters"></div>
+      <div id="outletGrid" class="outlet-grid"></div>
+    </section>
+
+    <section id="menuScreen" class="screen hidden">
+      <button class="back-button" data-screen="outlets">← All outlets</button>
+      <div id="menuHeading" class="menu-heading"></div>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section id="cartScreen" class="screen narrow-screen hidden">
+      <button class="back-button" data-screen="outlets">← Back to outlets</button>
+      <p class="eyebrow">YOUR PICKUP ORDER</p><h1>Order summary</h1>
+      <div id="cartSummary" class="summary-card"></div>
+      <div class="price-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <button id="continuePayment" class="gold-button wide-button">Continue to payment <span>→</span></button>
+      <p class="fine-print">No platform fee. Orders are collected from the selected counter.</p>
+    </section>
+
+    <section id="paymentScreen" class="screen narrow-screen hidden">
+      <button class="back-button" data-screen="cart">← Order summary</button>
+      <p class="eyebrow">SECURE CHECKOUT</p><h1>Choose payment</h1>
+      <div class="payment-choice">
+        <label><input type="radio" name="payMethod" value="UPI" checked><span class="upi-logo">UPI</span><span><b>UPI</b><small>Pay with your UPI app</small></span><i>›</i></label>
+        <label><input type="radio" name="payMethod" value="Card"><span class="card-logo">▰</span><span><b>Credit or debit card</b><small>Visa, Mastercard and more</small></span><i>›</i></label>
+      </div>
+      <div id="paymentAmount" class="price-total"><span>Amount to pay</span><strong>₹0</strong></div>
+      <div class="demo-warning"><b>Payment demo</b><br>Payment provider is not connected yet. The button below simulates a test payment; it does not charge a card or UPI account.</div>
+      <button id="demoPay" class="gold-button wide-button">Simulate test payment</button>
+      <p class="fine-print">Real orders can be enabled after secure payment setup and seller bank verification.</p>
+    </section>
+
+    <section id="ordersScreen" class="screen hidden">
+      <p class="eyebrow">YOUR SIPZY ACTIVITY</p><h1>My orders</h1>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <section id="rewardsScreen" class="screen hidden">
+      <p class="eyebrow">A LITTLE SOMETHING BACK</p><h1>Rewards</h1>
+      <div class="empty-state">Your rewards will appear here as you order from campus outlets.</div>
+    </section>
+
+    <section id="profileScreen" class="screen hidden">
+      <p class="eyebrow">YOUR SIPZY</p><h1>Profile</h1>
+      <div class="empty-state">Profile sign-in will be connected when the customer account service is set up.</div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Customer navigation">
+    <button class="nav-item active" data-screen="home"><span>⌂</span><small>Home</small></button>
+    <button class="nav-item" data-screen="outlets"><span>▦</span><small>Outlets</small></button>
+    <button class="nav-item" data-nav-menu><span>♧</span><small>Menu</small></button>
+    <button class="nav-item" data-screen="orders"><span>▤</span><small>Orders</small></button>
+    <button class="nav-item" data-screen="rewards"><span>♙</span><small>Rewards</small></button>
+    <button id="cartNav" class="nav-item cart-nav"><span>🛒<b id="cartBadge">0</b></span><small>Cart</small></button>
+  </nav>
+
+  <dialog id="reviewDialog" class="review-dialog">
+    <form method="dialog"><button class="dialog-x" aria-label="Close">×</button></form>
+    <p class="eyebrow">ORDER COLLECTED</p><h2>How was your food?</h2>
+    <p>Your review helps students choose where to eat.</p>
+    <div id="starPicker" class="star-picker" aria-label="Choose a star rating">
+      <button type="button" data-stars="1" aria-label="1 star">★</button><button type="button" data-stars="2" aria-label="2 stars">★</button><button type="button" data-stars="3" aria-label="3 stars">★</button><button type="button" data-stars="4" aria-label="4 stars">★</button><button type="button" data-stars="5" aria-label="5 stars">★</button>
+    </div>
+    <textarea id="reviewText" maxlength="300" placeholder="Anything you'd like to share? (optional)"></textarea>
+    <button id="submitReview" class="gold-button wide-button" disabled>Submit review</button>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <footer class="site-footer"><span>Sipzy</span><span>Good food, campus close.</span><span>Pickup only · No platform fee</span></footer>
+    </div>
+  </div>
+</body>
+</html>

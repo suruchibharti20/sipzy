@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>Sipzy Seller Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="seller.js" defer></script>
+</head>
+<body class="seller-body">
+  <header class="site-header seller-header">
+    <a class="wordmark" href="index.html"><span class="sipzy-mark">S</span><span>Sipzy <small>SELLER</small></span></a>
+    <a class="seller-link" href="index.html">Customer website ↗</a>
+  </header>
+  <main class="seller-main">
+    <section id="loginPanel" class="login-panel">
+      <p class="eyebrow">OUTLET PARTNER ACCESS</p><h1>Seller sign in</h1>
+      <p class="muted">Each account opens only its assigned outlet dashboard.</p>
+      <label>Login ID<input id="loginId" autocomplete="username" placeholder="e.g. sipzy-monginis"></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your demo password"></label>
+      <p id="loginError" class="login-error hidden">Those credentials do not match a demo seller account.</p>
+      <button id="loginButton" class="gold-button wide-button">Sign in</button>
+      <p class="fine-print">Local demo accounts only. See README.md. This sign-in is not secure for production.</p>
+    </section>
+    <section id="dashboardPanel" class="hidden">
+      <div class="dash-top">
+        <div><p class="eyebrow">SELLER DASHBOARD</p><h1 id="sellerOutletName"></h1><p id="sellerLocation" class="muted"></p></div>
+        <button id="logoutButton" class="outline-button">Sign out</button>
+      </div>
+      <div class="dash-tabs"><button class="dash-tab active" data-tab="manage">Menu & outlet</button><button class="dash-tab" data-tab="orders">Orders</button></div>
+      <div id="manageTab">
+        <div class="seller-settings">
+          <label>Estimated prep time (minutes)<input id="prepMinutes" type="number" min="1" max="180"></label>
+          <label>Outlet discount (%)<input id="discountPercent" type="number" min="0" max="80"></label>
+          <label class="availability-check"><input id="outletOpen" type="checkbox"> Accepting orders</label>
+        </div>
+        <div class="section-head seller-menu-head"><div><p class="eyebrow">LIVE CUSTOMER MENU</p><h2>Manage items</h2></div><span class="sync-label"><i></i> Changes sync in this browser</span></div>
+        <div id="sellerMenuItems" class="seller-menu-items"></div>
+      </div>
+      <div id="ordersTab" class="hidden"><div class="section-head"><div><p class="eyebrow">PICKUP QUEUE</p><h2>Incoming orders</h2></div></div><div id="sellerOrders" class="orders-list"></div></div>
+    </section>
+  </main>
+  <div id="sellerToast" class="toast" role="status"></div>
+  <footer class="site-footer"><span>Sipzy Seller</span><span>Bennett University counters</span></footer>
+</body>
+</html>

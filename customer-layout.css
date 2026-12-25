@@ -1,0 +1,65 @@
+.customer-body{padding:0}
+.customer-shell{display:grid;grid-template-columns:185px minmax(0,1fr);min-height:100vh}
+.sidebar{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:24px 13px 18px;border-right:1px solid var(--line);background:#101216;z-index:12}
+:root[data-theme="light"] .sidebar{background:#eee8dc}
+.sidebar .wordmark{padding:0 8px 26px;font-size:29px}
+.side-nav{display:grid;gap:5px}
+.side-link{min-height:43px;display:flex;align-items:center;gap:12px;padding:0 13px;border:0;border-radius:9px;background:transparent;color:var(--muted);text-align:left;font-size:13px}
+.side-link>span{width:18px;text-align:center;color:var(--gold2);font-size:18px}
+.side-link.active{background:#d9b76621;color:var(--gold2);box-shadow:inset -3px 0 var(--gold)}
+.sidebar-bottom{display:grid;gap:7px;margin-top:auto}
+.sidebar-bottom small{padding:10px 8px 0;color:var(--muted);font-size:9px}
+.cart-side b{margin-left:auto;color:var(--gold2)}
+.app-content{min-width:0}
+.workspace-header{height:92px;position:sticky;top:0;z-index:9;padding:13px clamp(20px,3vw,48px);display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 93%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.workspace-header .eyebrow{margin:0 0 4px;font-size:8px}
+.workspace-header h1{margin:0;font:600 24px "DM Sans",Arial,sans-serif;letter-spacing:0}
+.workspace-header .header-actions{gap:12px}
+.customer-main{max-width:none;margin:0;padding:26px clamp(20px,3vw,48px) 70px}
+.customer-main .section-head{align-items:end;margin-bottom:6px}
+.customer-main .section-head h2{font:600 20px "DM Sans",Arial,sans-serif;letter-spacing:0}
+.customer-main .section-head .eyebrow{margin-bottom:5px}
+.category-filters{padding:11px 0 17px}
+.outlet-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.food-grid{align-items:stretch}
+.food-item-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--panel);transition:transform .18s,border-color .18s}
+.food-item-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.food-item-art{width:100%;height:116px;position:relative;display:flex;align-items:center;justify-content:center;border:0;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 55%,#d9b7662b,transparent 38%),linear-gradient(135deg,#20221f,#111317);color:var(--gold2)}
+.food-item-art>span{font-size:48px;filter:drop-shadow(0 8px 11px #0008)}
+.food-item-art>small{position:absolute;left:9px;bottom:8px;max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 7px;border:1px solid #ffffff22;border-radius:99px;background:#090a0c99;color:#f1d58e;font-size:8px}
+.food-item-info{padding:10px}
+.food-outlet-line{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font-size:9px}
+.food-outlet-line .rating{font-size:9px}
+.food-item-info h3{min-height:36px;margin:7px 0 9px;font-size:12px;line-height:1.45}
+.food-item-bottom{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:9px}
+.food-item-bottom strong{margin-right:auto;color:var(--gold2);font-size:13px}
+.food-item-bottom .small-gold{padding:7px 9px}
+.food-distance{padding:0;border:0;background:transparent;color:var(--muted);font-size:9px}
+.menu-tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0}
+.outlet-select-label{display:grid;gap:5px;color:var(--muted);font-size:9px}
+.outlet-select-label select{min-width:220px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:11px}
+.orderable-title{margin:22px 0 10px}
+.outlet-card{border-radius:15px}
+.food-art{height:220px;overflow:hidden;background:#17191d}
+.food-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%;display:block;transition:transform .3s}
+.outlet-card:hover .food-art img{transform:scale(1.035)}
+.food-art::after{z-index:1}
+.food-art>span{display:none}
+.food-art .outlet-kind{z-index:2}
+.outlet-info{padding:12px}
+.outlet-info h3{font:600 16px "DM Sans",Arial,sans-serif}
+.outlet-info p{margin:6px 0 9px}
+.meta-line{row-gap:6px}
+.outlet-actions{margin-top:12px}
+.menu-heading h1{font-size:30px}
+.full-menu-poster{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}
+.full-menu-poster summary{color:var(--gold2);font-size:12px;cursor:pointer}
+.full-menu-poster img{display:block;width:min(100%,850px);height:auto;margin:15px auto 0;border-radius:10px}
+.menu-row .dish-thumb{background:linear-gradient(135deg,#25211a,#161719)}
+.diet-dot{display:inline-block;width:8px;height:8px;border:1px solid currentColor;vertical-align:middle}
+.diet-dot.veg{color:#51bb6c}.diet-dot.nonveg{color:#e35a4c}
+.closed-chip{color:var(--red)}
+.bottom-nav{display:none}
+@media(max-width:1180px){.outlet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.food-art{height:190px}}
+@media(max-width:850px){.customer-shell{grid-template-columns:70px minmax(0,1fr)}.sidebar{padding:20px 8px}.sidebar .wordmark{justify-content:center;padding:0 0 25px;font-size:0}.sidebar .sipzy-mark{width:38px;height:38px;font-size:24px}.side-link{justify-content:center;padding:0}.side-link:not(.cart-side){font-size:0;gap:0}.side-link>span{font-size:19px}.sidebar-bottom small,.sidebar-bottom>a{font-size:0}.outlet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.food-art{height:175px}}
+@media(max-width:620px){.customer-shell{display:block}.sidebar{display:none}.workspace-header{height:67px;padding:9px 15px}.workspace-header h1{font-size:19px}.workspace-header .eyebrow{font-size:7px}.workspace-header .header-actions{gap:7px}.workspace-header .map-button{font-size:0;padding:8px 10px}.workspace-header .map-button:first-letter{font-size:15px}.customer-main{padding:19px 14px 94px}.customer-main .section-head{align-items:stretch}.customer-main .section-head h2{font-size:19px}.outlet-grid:not(.food-grid){grid-template-columns:1fr}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.food-art{height:195px}.outlet-info h3{font-size:17px}.food-item-art{height:96px}.food-item-art>span{font-size:39px}.food-item-info{padding:8px}.food-item-info h3{font-size:11px}.food-outlet-line{align-items:flex-start;flex-direction:column;gap:2px}.food-item-bottom{gap:5px}.food-item-bottom .small-gold{padding:6px 7px}.bottom-nav{display:flex}.site-footer{padding-bottom:82px}}
